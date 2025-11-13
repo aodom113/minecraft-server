@@ -1,0 +1,22 @@
+{
+    "name": "Minecraft Server",
+    "build": {
+        "context": "../",
+        "dockerfile": "Dockerfile"
+    },
+    "containerUser": "${localEnv:UID}:${localEnv:GID}",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-azuretools.vscode-docker",
+                "rust-lang.rust-analyzer",
+                "tamasfe.even-better-toml",
+                "eamodio.gitlens"
+            ]
+        }
+    },
+    "runArgs": [
+        "--network=host"
+    ]
+}

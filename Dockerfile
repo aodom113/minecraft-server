@@ -1,15 +1,19 @@
-FROM alpine:3.22.0
+FROM rust:1.91-alpine3.22 AS builder
 
-RUN apk add --no-cache curl openjdk21 libudev-zero
+RUN apk add --no-cache musl-dev
+
+FROM alpine:3.22
+
+RUN apk add --no-cache musl-dev curl openjdk21 libudev-zero
 
 ARG MINECRAFT_HOME=/home/minecraft
 RUN addgroup --gid 1000 minecraft && \
     adduser --system \
-            --shell /bin/false \
-            --uid 1000 \
-            -G minecraft \
-            --home "${MINECRAFT_HOME}" \
-            minecraft
+    --shell /bin/false \
+    --uid 1000 \
+    -G minecraft \
+    --home "${MINECRAFT_HOME}" \
+    minecraft
 USER minecraft
 
 ARG MINECRAFT_VERSION
